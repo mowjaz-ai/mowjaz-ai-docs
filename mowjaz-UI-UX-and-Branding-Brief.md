@@ -511,3 +511,145 @@ The following details are intentionally not finalized in this document:
 - Final export and sharing options.
 
 The UI/UX should leave room for these decisions while still designing the main product experience clearly.
+
+---
+# UI/UX Clarifications: Output Actions and File Requirements
+
+This section answers the current UI/UX questions about output selection, quantities, source files, and user notes.
+
+## Current Output Actions
+
+For the current MVP design, the Media Work output actions are:
+
+1. **Reels**
+2. **Social media posts**
+3. **Images / photos**
+4. **Articles**
+5. **Presentations**
+6. **Text summaries**
+
+These are the only confirmed output actions for now.
+
+Future formats can be added later, but the current UI should focus on these six actions and make them very clear.
+
+## Can Users Select Multiple Outputs?
+
+Yes. Users can select multiple output actions in one request.
+
+However, users should not be able to select every action for every uploaded source.
+
+The available actions should depend on the source file type.
+
+Example:
+
+- If the user uploads a video, they can request reels.
+- If the user uploads audio only, they should not be able to request reels.
+- If the user uploads a PDF only, they should not be able to request reels.
+
+The UI should disable unavailable actions and explain why in simple language.
+
+Example disabled state:
+
+> Reels require a video upload.
+
+## Source File Compatibility
+
+The UI should guide users based on what they upload.
+
+| Source uploaded | Reels | Social posts | Images/photos | Articles | Presentations | Text summaries |
+|---|---|---|---|---|---|---|
+| Video | Yes | Yes | Yes | Yes | Yes | Yes |
+| Audio | No | Yes | Yes | Yes | Yes | Yes |
+| PDF / document | No | Yes | Yes | Yes | Yes | Yes |
+| Text notes only | No | Yes | Yes | Yes | Yes | Yes |
+
+Notes:
+
+- Reels require a video source because reels are short vertical video outputs.
+- Audio can be used to generate written content, summaries, articles, posts, and presentation content.
+- PDFs/documents can be used to generate written content, summaries, articles, posts, and presentation content.
+- Audio can generate images/photos by using the transcript or extracted topics as visual direction.
+- PDFs/documents can generate images/photos by using the document text, themes, or selected sections as visual direction.
+- Text notes only can generate images/photos because the user can describe what they want visually.
+
+## Quantity and Required Inputs Per Action
+
+Each selected action should ask for a quantity or scope where relevant.
+
+| Output action | Required user input | Optional user notes |
+|---|---|---|
+| Reels | Number of reels, preferred duration per reel, platform/aspect ratio if needed | Hook style, subtitle language, tone, moments to focus on, moments to avoid |
+| Social media posts | Number of posts, language, channel if known | Tone, CTA, hashtags, audience, campaign angle |
+| Images/photos | Number of images/photos, image style or purpose | Visual mood, colors, references, what to avoid, whether to include brand/logo |
+| Articles | Number of articles or article length | Audience, tone, title direction, key points, SEO keywords if needed |
+| Presentations | Number of slides or desired presentation length | Audience, purpose, format, language, speaker notes, visual style |
+| Text summaries | Number of summaries or summary length | Bullet vs paragraph, language, executive summary vs detailed summary |
+
+The UI should avoid one generic "quantity" field for all actions. Each card should ask for the fields that make sense for that output.
+
+## Reels Quantity Rule
+
+Yes, for reels the user should be able to choose how many reels they want.
+
+The reels card should include:
+
+- Number of reels.
+- Preferred reel duration, such as 15, 30, 45, or 60 seconds.
+- Subtitle language.
+- Output ratio, usually vertical 9:16.
+- Notes about the best moments or topics to focus on.
+
+If the user did not upload a video, the reels card should be disabled.
+
+## Output Card Behavior
+
+Each output card should support:
+
+- Checkbox or selection state.
+- Enabled/disabled state based on uploaded source.
+- Quantity or scope control.
+- Short notes field or "advanced notes" drawer.
+- Credit estimate placeholder if credits are shown at this step.
+- Clear validation message if required input is missing.
+
+Example:
+
+If the user selects **Reels**, the UI should not continue until the user chooses the number of reels.
+
+If the user selects **Images/photos**, the UI should ask how many images/photos are needed.
+
+If the user selects **Presentations**, the UI should ask for slide count or presentation length.
+
+## File Type Requirements for UX Design
+
+The UI should communicate these requirements in the upload area.
+
+| File type | UX requirement |
+|---|---|
+| Video | Show upload progress, duration, file name, preview thumbnail, and whether it can be used for reels |
+| Audio | Show upload progress, duration, file name, and that it can be used for transcripts, posts, images/photos, articles, presentations, and summaries |
+| PDF / document | Show upload progress, page count if available, file name, and that it can be used for images/photos, written outputs, and presentations |
+| Text notes | Allow the user to start without uploading a file when they only want written content or AI-generated images |
+
+The exact supported extensions and file-size limits are not final in this UI/UX brief. The design should leave space for backend validation messages such as:
+
+- Unsupported file type.
+- File too large.
+- Video too long for current plan.
+- PDF has too many pages for current plan.
+- Audio duration exceeds current plan.
+
+## Recommended Output Selection Flow
+
+The recommended flow is:
+
+1. User uploads a source file or starts with text notes.
+2. Mowjaz detects the source type.
+3. UI enables only compatible output actions.
+4. User selects one or more compatible actions.
+5. UI asks for quantity/scope per selected action.
+6. User adds notes.
+7. UI shows an estimate if credits are included at this step.
+8. User confirms and starts generation.
+
+This gives the user flexibility without allowing impossible requests.
